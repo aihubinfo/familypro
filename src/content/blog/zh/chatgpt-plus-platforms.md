@@ -6,7 +6,7 @@ headline: 怎么选 GPT 代充平台？比较七家报价和退款条件
 description: 想给自己的 ChatGPT 账号充值 Plus？对照七家平台的单月报价、接单情况和售后条件，分清充值失败、提前掉会员和账号受限各能退多少，了解报销前要核对的票据。
 summary: 能用支付宝、需要境外 Invoice，可以先看 FamilyPro。担心中途掉会员，建议把星桥订阅和 GETGPT Pro 的补开条件也放在一起比。
 category: AI工具
-coverImage: /blog-covers/chatgpt-plus-platforms.webp
+coverImage: /blog-covers/chatgpt-plus-platforms-zh.webp
 pubDate: 2026-12-31
 updatedDate: 2026-12-31
 author: Huge

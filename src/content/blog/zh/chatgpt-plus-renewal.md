@@ -6,7 +6,7 @@ headline: GPT 代充流程怎么走？从核对到期日到确认 Plus 到账
 description: ChatGPT Plus 还没到期能代充吗？用具体日期举例说明苹果代充和网页刷卡怎样计算会员时间，解释为什么要 Session，以及订单已完成、原号却仍显示免费版时怎么查。
 summary: 已经付了钱却没看到 Plus，先核对订单里的邮箱和个人工作区的套餐。准备续费的用户，可以先算一下提前充值会损失几天。
 category: AI工具
-coverImage: /blog-covers/chatgpt-plus-renewal.webp
+coverImage: /blog-covers/chatgpt-plus-renewal-zh.webp
 pubDate: 2026-12-31
 updatedDate: 2026-12-31
 author: Huge

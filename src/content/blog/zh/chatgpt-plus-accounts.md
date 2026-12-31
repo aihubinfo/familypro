@@ -6,7 +6,7 @@ headline: ChatGPT 账号怎么选？原号代充、独享和共享能保留什�
 description: 比较 FamilyPro 原号代充、独享号、双人和四人共享的月费、登录权限、聊天记录和使用额度。想保留原项目、换设备或到期续费，先了解换号后还能否继续使用原来的资料。
 summary: 原号代充升级你已有的账号。独享和共享都要换用商家提供的账号，区别在于有没有其他买家一起用。想继续做上周的项目，先看它存在哪个账号里。
 category: AI工具
-coverImage: /blog-covers/chatgpt-plus-accounts.webp
+coverImage: /blog-covers/chatgpt-plus-accounts-zh.webp
 pubDate: 2026-12-31
 updatedDate: 2026-12-31
 author: Huge

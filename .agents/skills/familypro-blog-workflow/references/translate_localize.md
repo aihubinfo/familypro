@@ -5,6 +5,7 @@ Use this reference when producing another language version of an article or loca
 ## Default approach
 
 - Default ordering: Chinese first, then other requested languages.
+- Follow `familypro-blog-cover-workflow` for each new locale. Chinese posts default to a Chinese cover. Other locales share the English cover.
 - Do not translate line by line.
 - Re-express the same facts and intent in the target language’s natural editorial style.
 

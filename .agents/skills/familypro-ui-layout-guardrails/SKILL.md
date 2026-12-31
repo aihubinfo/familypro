@@ -47,7 +47,7 @@ Use this skill for template-layer UI changes in:
 - If layout or style changed, run `npm run preview`.
 - Verify at least one article page on desktop and mobile widths.
 - Verify home and blog-list grids at 1-, 2-, 3-, and 4-column breakpoints; no viewport may render more than four cards per row.
-- Verify cover artwork and English captions are fully visible without cropping on cards and article detail pages.
+- Verify cover artwork and captions are fully visible without cropping on cards and article detail pages.
 - Validate TOC visibility, sticky behavior, active highlight, and no extra whitespace gaps.
 
 Follow the detailed acceptance checks in [layout-checklist.md](references/layout-checklist.md).

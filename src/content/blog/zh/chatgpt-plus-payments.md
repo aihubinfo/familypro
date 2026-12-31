@@ -6,7 +6,7 @@ headline: 国内订阅 ChatGPT Plus，银行卡被拒后还能怎么付？
 description: 国内能用支付宝直接开通 ChatGPT Plus 吗？了解官网刷卡、苹果礼品卡、安卓内购和第三方代充的付款条件与费用，按拒付提示检查银行卡，换渠道前避免两边扣款。
 summary: 中国大陆目前不在 ChatGPT 支持地区名单内。付款前先核对所在地和发卡地区，买礼品卡或找商家代付都不能改变服务的地区限制。
 category: AI工具
-coverImage: /blog-covers/chatgpt-plus-payments.webp
+coverImage: /blog-covers/chatgpt-plus-payments-zh.webp
 pubDate: 2026-12-31
 updatedDate: 2026-12-31
 author: Huge

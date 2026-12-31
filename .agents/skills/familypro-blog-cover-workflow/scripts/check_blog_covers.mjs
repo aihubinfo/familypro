@@ -5,7 +5,9 @@ import path from 'node:path';
 
 const repoRoot = process.cwd();
 const blogRoot = path.join(repoRoot, 'src', 'content', 'blog');
-const requestedKeys = process.argv.slice(2);
+const args = process.argv.slice(2);
+const requireZh = args.includes('--require-zh');
+const requestedKeys = args.filter((arg) => arg !== '--require-zh');
 const groups = new Map();
 
 function collectFiles(directory) {
@@ -60,32 +62,45 @@ for (const key of keys) {
     continue;
   }
 
-  const covers = new Set(entries.map((entry) => entry.coverImage));
-  if (covers.size !== 1) {
-    errors.push(`${key}: locale variants do not share one coverImage (${[...covers].join(', ')})`);
-    continue;
+  const chineseCover = `/blog-covers/${key}-zh.webp`;
+  const defaultCover = `/blog-covers/${key}.webp`;
+  const covers = new Map();
+  for (const { locale, coverImage } of entries) {
+    const isZh = /^zh(?:-|$)/.test(locale);
+    // A full audit allows legacy Chinese posts that still use the shared English asset.
+    const allowed = isZh ? [chineseCover] : [defaultCover];
+    if (isZh && !requireZh) allowed.push(defaultCover);
+    if (!allowed.includes(coverImage)) {
+      errors.push(`${key} [${locale}]: expected ${allowed.join(' or ')}, got ${coverImage}`);
+      continue;
+    }
+    const locales = covers.get(coverImage) ?? [];
+    locales.push(locale);
+    covers.set(coverImage, locales);
   }
 
-  const [cover] = covers;
+  for (const [cover, locales] of covers) validateCover(key, cover, locales);
+}
+
+function validateCover(key, cover, locales) {
   if (!/^\/blog-covers\/[^/]+\.webp$/.test(cover)) {
     errors.push(`${key}: coverImage must match /blog-covers/<name>.webp, got ${cover}`);
-    continue;
+    return;
   }
 
   const asset = path.join(repoRoot, 'public', cover.replace(/^\/+/, ''));
   if (!fs.existsSync(asset)) {
     errors.push(`${key}: asset not found at ${path.relative(repoRoot, asset)}`);
-    continue;
+    return;
   }
 
   const bytes = fs.statSync(asset).size;
   if (bytes > 500 * 1024) {
     errors.push(`${key}: asset is ${(bytes / 1024).toFixed(1)} KB; keep it at or below 500 KB`);
-    continue;
+    return;
   }
 
-  const locales = entries.map((entry) => entry.locale).filter(Boolean).sort().join(', ');
-  console.log(`OK ${key}: ${entries.length} locale(s) [${locales}] -> ${cover} (${(bytes / 1024).toFixed(1)} KB)`);
+  console.log(`OK ${key}: [${locales.sort().join(', ')}] -> ${cover} (${(bytes / 1024).toFixed(1)} KB)`);
 }
 
 if (errors.length) {
