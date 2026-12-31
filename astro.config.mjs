@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { rehypeExternalLinkNofollow } from './src/lib/markdown/rehype-external-link-nofollow.js';
 
-const repository = process.env.GITHUB_REPOSITORY ?? 'shareallai/familypro';
+const repository = process.env.GITHUB_REPOSITORY?.trim() || 'aihubinfo/familypro';
 const [owner, repo] = repository.split('/');
 const isUserSiteRepo = repo === `${owner}.github.io`;
 const isGitHubActions = process.env.GITHUB_ACTIONS === 'true';

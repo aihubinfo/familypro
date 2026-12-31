@@ -23,7 +23,7 @@ const {
   siteName = 'AI Subscriptions & Tools Guide',
   locale = 'en',
   image,
-  twitterSite = '@shareallai',
+  twitterSite,
   type = 'website',
   publishedTime,
   modifiedTime,
@@ -36,9 +36,7 @@ const {
 const canonicalUrl = new URL(canonical);
 const rawBaseUrl = import.meta.env.BASE_URL;
 const baseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`;
-const fallbackBaseUrl =
-  canonicalUrl.hostname === 'shareallai.github.io' && baseUrl === '/' ? '/familypro/' : baseUrl;
-const fallbackSocialImage = new URL(`${fallbackBaseUrl}favicon.svg`, canonicalUrl.origin).toString();
+const fallbackSocialImage = new URL(`${baseUrl}favicon.svg`, canonicalUrl.origin).toString();
 const socialImage = image ? new URL(image, canonical).toString() : fallbackSocialImage;
 ---
 
@@ -60,7 +58,7 @@ const socialImage = image ? new URL(image, canonical).toString() : fallbackSocia
 <meta property="og:image" content={socialImage} />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content={twitterSite} />
+{twitterSite && <meta name="twitter:site" content={twitterSite} />}
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
